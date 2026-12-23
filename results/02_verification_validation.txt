@@ -1,0 +1,26 @@
+EDGE CASES
+
+[ok] Arrival in the same minute a service ends: goes to the preferred server, no rerouting (R1, R4)
+[ok] Failure exactly when the service ends: the customer leaves, no interruption (R2, R4)
+[ok] Two failures in one service: ends at 10 + 3 + 2 = 15, and only then the queue moves (R2, R3)
+[ok] Failure at the instant of an arrival: the customer is rerouted to S2 (R1, R4)
+
+RANDOM VARIATES (sample of 10,000, and rejection rate in 200 tests of 1,000 at the 5% level)
+
+                Variable               Test   Mean Sample mean p-value Rejected (%)     Result
+   Time between arrivals         Chi-square  3.300       3.303   0.733        4.500 compatible
+           Customer type         Chi-square  1.400       1.405   0.262        2.500 compatible
+         Service time S1         Chi-square  3.900       3.893   0.575        8.000 compatible
+         Service time S2         Chi-square  4.800       4.814   0.161        4.000 compatible
+          Repair time S1         Chi-square  3.000       2.985   0.094        5.500 compatible
+          Repair time S2         Chi-square  4.000       4.011   0.158        2.000 compatible
+Time between failures S1 Kolmogorov-Smirnov 60.000      60.588   0.626        4.500 compatible
+Time between failures S2 Kolmogorov-Smirnov 80.000      79.539   0.951        6.000 compatible
+
+Expected range of the rejection rate: 2% to 8%
+
+SIMPY AND THE LINDLEY RECURSION (no failures, no rerouting)
+
+       Queue Utilization (theory) Utilization (SimPy) Wait (Lindley) Wait (SimPy) 95% CI (+/-)
+Type 1 -> S1                0.709               0.710          1.391        1.405        0.029
+Type 2 -> S2                0.582               0.580          1.404        1.424        0.036

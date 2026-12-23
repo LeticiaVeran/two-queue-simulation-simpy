@@ -1,0 +1,25 @@
+MEAN WAIT (min) FOR EACH AVAILABILITY, 600 shifts per point
+
+Availability (%) No rerouting Rerouting only on failure Dynamic rerouting Reduction with dynamic rerouting (%)
+           80.00         7.60                      4.71              1.83                                75.90
+           85.00         4.97                      3.19              0.98                                80.19
+           90.00         3.31                      2.33              0.50                                84.88
+           95.00         2.22                      1.77              0.23                                89.66
+           98.00         1.71                      1.54              0.11                                93.46
+
+Availability (%) MTBF S1 (min) MTBF S2 (min)                      Rule Mean wait (min) 95% CI (+/-)
+           80.00         12.00         16.00              No rerouting            7.60         0.33
+           80.00         12.00         16.00 Rerouting only on failure            4.71         0.18
+           80.00         12.00         16.00         Dynamic rerouting            1.83         0.07
+           85.00         17.00         22.67              No rerouting            4.97         0.20
+           85.00         17.00         22.67 Rerouting only on failure            3.19         0.10
+           85.00         17.00         22.67         Dynamic rerouting            0.98         0.03
+           90.00         27.00         36.00              No rerouting            3.31         0.12
+           90.00         27.00         36.00 Rerouting only on failure            2.33         0.07
+           90.00         27.00         36.00         Dynamic rerouting            0.50         0.02
+           95.00         57.00         76.00              No rerouting            2.22         0.07
+           95.00         57.00         76.00 Rerouting only on failure            1.77         0.05
+           95.00         57.00         76.00         Dynamic rerouting            0.23         0.01
+           98.00        147.00        196.00              No rerouting            1.71         0.05
+           98.00        147.00        196.00 Rerouting only on failure            1.54         0.04
+           98.00        147.00        196.00         Dynamic rerouting            0.11         0.01

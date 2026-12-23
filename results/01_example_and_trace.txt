@@ -1,0 +1,69 @@
+EXAMPLE OF THE ASSIGNMENT (times in minutes)
+
+ Customer  Arrival  Type  Service  Server  Start  End  Wait                                 Note
+        1        0     1        4       1      0    4     0                          Normal flow
+        2        3     2        5       2      3    8     0                          Normal flow
+        3        5     1        3       1      5    8     0                          Normal flow
+        4        7     1        4       1      8   15     1 Interrupted by a failure and resumed
+        5       11     2        4       2     11   15     0                          Normal flow
+        6       12     1        3       1     15   18     3                  Waited in the queue
+        7       14     2        6       2     15   25     1 Interrupted by a failure and resumed
+        8       17     1        4       1     18   22     1                  Waited in the queue
+        9       20     2        5       2     25   30     5                  Waited in the queue
+       10       22     2        4       1     22   26     0   Rerouted (preferred server failed)
+       11       28     1        3       1     28   31     0                          Normal flow
+
+Totals: service on S1 = 25, service on S2 = 20, wait = 11
+All 11 customers match the expected server, start, end and wait.
+
+SAME INPUT, THREE ROUTING RULES
+
+                     Rule Reproduces the example  Total wait (min)  Wait of customer 10 (min)
+             No rerouting                     no                19                          8
+Rerouting only on failure                    yes                11                          0
+        Dynamic rerouting                    yes                11                          0
+
+EVENT TRACE
+
+ T        Event                     Detail
+ 0      Arrival         C1 (T1) -> S1 free
+ 0        Start     C1 on S1 (service = 4)
+ 3      Arrival         C2 (T2) -> S2 free
+ 3        Start     C2 on S2 (service = 5)
+ 4          End               C1 leaves S1
+ 5      Arrival         C3 (T1) -> S1 free
+ 5        Start     C3 on S1 (service = 3)
+ 7      Arrival   C4 (T1) -> joins queue 1
+ 8          End               C2 leaves S2
+ 8          End               C3 leaves S1
+ 8        Start     C4 on S1 (service = 4)
+10      FAILURE         S1 stops for 3 min
+10 Interruption   C4 frozen on S1 (2 left)
+11      Arrival         C5 (T2) -> S2 free
+11        Start     C5 on S2 (service = 4)
+12      Arrival   C6 (T1) -> joins queue 1
+13  Repair done             S1 works again
+13       Resume          C4 on S1 (2 left)
+14      Arrival   C7 (T2) -> joins queue 2
+15          End               C5 leaves S2
+15          End               C4 leaves S1
+15        Start     C7 on S2 (service = 6)
+15        Start     C6 on S1 (service = 3)
+17      Arrival   C8 (T1) -> joins queue 1
+18          End               C6 leaves S1
+18        Start     C8 on S1 (service = 4)
+19      FAILURE         S2 stops for 4 min
+19 Interruption   C7 frozen on S2 (2 left)
+20      Arrival   C9 (T2) -> joins queue 2
+22          End               C8 leaves S1
+22      Arrival C10 (T2) -> rerouted to S1
+22        Start    C10 on S1 (service = 4)
+23  Repair done             S2 works again
+23       Resume          C7 on S2 (2 left)
+25          End               C7 leaves S2
+25        Start     C9 on S2 (service = 5)
+26          End              C10 leaves S1
+28      Arrival        C11 (T1) -> S1 free
+28        Start    C11 on S1 (service = 3)
+30          End               C9 leaves S2
+31          End              C11 leaves S1

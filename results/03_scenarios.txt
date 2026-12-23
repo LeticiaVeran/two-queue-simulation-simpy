@@ -1,0 +1,61 @@
+PILOT RUN
+
+                                 Scenario Pilot mean wait (min) Half-width (min) Target half-width (min)  Replications needed
+             C2 · failures · no rerouting                 2.065            0.401                   0.103                  452
+C3 · failures · rerouting only on failure                 1.695            0.369                   0.085                  569
+        C4 · failures · dynamic rerouting                 0.228            0.044                   0.011                  442
+
+Replications used in every scenario: 600
+
+C0 · no failures · no rerouting
+C1 · no failures · dynamic rerouting
+C2 · failures · no rerouting
+C3 · failures · rerouting only on failure
+C4 · failures · dynamic rerouting
+
+INDICATORS (mean ± 95% CI, 600 shifts of 8 h)
+
+              Indicator            C0            C1            C2            C3            C4
+        Mean wait (min)   1.42 ± 0.04   0.05 ± 0.00   2.19 ± 0.07   1.78 ± 0.05   0.22 ± 0.01
+Mean wait, type 1 (min)   1.41 ± 0.05   0.05 ± 0.00   2.27 ± 0.10   1.78 ± 0.07   0.21 ± 0.01
+Mean wait, type 2 (min)   1.38 ± 0.05   0.05 ± 0.00   1.96 ± 0.08   1.69 ± 0.06   0.24 ± 0.01
+ Customers who wait (%)  46.85 ± 0.51   3.07 ± 0.13  54.35 ± 0.54  50.86 ± 0.52  10.25 ± 0.28
+   Time in system (min)   5.68 ± 0.04   4.34 ± 0.01   6.67 ± 0.07   6.26 ± 0.05   4.73 ± 0.01
+Mean service time (min)   4.26 ± 0.01   4.29 ± 0.00   4.26 ± 0.01   4.26 ± 0.01   4.29 ± 0.00
+           Rerouted (%)   0.00 ± 0.00  31.14 ± 0.30   0.00 ± 0.00   2.20 ± 0.09  30.80 ± 0.29
+        Interrupted (%)   0.00 ± 0.00   0.00 ± 0.00   6.15 ± 0.16   6.17 ± 0.16   6.16 ± 0.17
+     Utilization S1 (%)  71.09 ± 0.43  66.72 ± 0.20  70.90 ± 0.43  70.26 ± 0.41  66.44 ± 0.21
+    Availability S1 (%) 100.00 ± 0.00 100.00 ± 0.00  95.16 ± 0.14  95.17 ± 0.14  95.17 ± 0.14
+    Mean queue length 1   0.26 ± 0.01   0.01 ± 0.00   0.42 ± 0.02   0.33 ± 0.01   0.04 ± 0.00
+        Longest queue 1   2.24 ± 0.06   0.92 ± 0.02   2.87 ± 0.08   2.49 ± 0.07   1.21 ± 0.03
+            Failures S1   0.00 ± 0.00   0.00 ± 0.00   7.79 ± 0.22   7.78 ± 0.22   7.75 ± 0.22
+     Utilization S2 (%)  57.39 ± 0.49  63.21 ± 0.26  57.24 ± 0.49  58.19 ± 0.47  63.41 ± 0.26
+    Availability S2 (%) 100.00 ± 0.00 100.00 ± 0.00  95.27 ± 0.15  95.26 ± 0.15  95.26 ± 0.15
+    Mean queue length 2   0.17 ± 0.01   0.01 ± 0.00   0.24 ± 0.01   0.21 ± 0.01   0.03 ± 0.00
+        Longest queue 2   2.02 ± 0.06   0.83 ± 0.03   2.38 ± 0.07   2.17 ± 0.06   1.08 ± 0.02
+            Failures S2   0.00 ± 0.00   0.00 ± 0.00   5.74 ± 0.19   5.73 ± 0.18   5.71 ± 0.18
+              Customers 145.96 ± 0.27 145.96 ± 0.27 145.96 ± 0.27 145.96 ± 0.27 145.96 ± 0.27
+     Shift length (min) 483.54 ± 0.19 482.15 ± 0.11 484.88 ± 0.28 484.24 ± 0.24 482.59 ± 0.15
+
+PAIRED COMPARISONS OF THE MEAN WAIT
+
+                                 Effect Scenarios Before (min) After (min) Difference (min) 95% CI (+/-) Change (%) Shifts improved (%)
+            Failures, without rerouting  C0 -> C2         1.42        2.19             0.77         0.05      54.14                0.00
+              Rerouting only on failure  C2 -> C3         2.19        1.78            -0.42         0.04     -18.93               93.67
+                      Dynamic rerouting  C2 -> C4         2.19        0.22            -1.97         0.07     -89.89              100.00
+              Dynamic x only on failure  C3 -> C4         1.78        0.22            -1.56         0.05     -87.53              100.00
+Proposed x no failures and no rerouting  C0 -> C4         1.42        0.22            -1.20         0.04     -84.41              100.00
+       Failures, with dynamic rerouting  C1 -> C4         0.05        0.22             0.17         0.01     347.28                0.00
+
+AVAILABILITY AND NUMBER OF FAILURES (C4)
+
+Server Availability, theory (%) Availability, SimPy (%) Failures per shift, theory Failures per shift, SimPy
+    S1                    95.24                   95.17                       7.66                      7.75
+    S2                    95.24                   95.26                       5.75                      5.71
+
+
+WAIT OF EACH CUSTOMER
+
+                         Scenario  Customers No wait (%) Over 2 min (%) Over 5 min (%) Longest wait (min)
+     C2 · failures · no rerouting      87574       45.59          31.45          13.08              36.00
+C4 · failures · dynamic rerouting      87574       89.72           3.33           0.39              14.68
